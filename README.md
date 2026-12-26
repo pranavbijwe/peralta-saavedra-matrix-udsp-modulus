@@ -48,6 +48,11 @@ All checks are exact and reproducible offline; no floating-point decision is use
 
 The exact verifier uses `fractions.Fraction` pairs for $`\mathbb{Q}(i)`$ arithmetic and exact Hermitian congruence elimination for every positive-semidefiniteness decision. Its controls include non-contractions, the naive unshifted $`W=D`$ choice, wrong boundary sign, dropped contraction hypothesis, wrong radius formula, perturbed sharp $`W`$, unshifted center, broken sphere condition, dropped $`-C`$ term, and a sign-flipped square-completion term.
 
+### Scope of Lean 4 Formalization
+
+- **Formally kernel-checked in Lean 4 (`lean/PeraltaMatrixUDSP.lean`, zero Mathlib, 45 public theorems):** cleared-denominator scalar identities and inequalities over the Gaussian integers `CInt` ($`\mathbb{Z}[i]`$), including norm-square laws (`par`, `one_add_re_nonneg`), the scalar/boundary identities (`boundary_d_zero`, `n_eq_one`, `main_delta_identity`, `optimality_all_n`), the scalar algebraic cores of Lemma 1 (`lemma1_parrott_identity`, `lemma1_parrott_center`), Lemma 2 (`lemma2_shifted_L`, `lemma2_triangle_diff`, `lemma2_triangle_nonneg`, `lemma2_triangle_bound`, `lemma2_square_identity`, `lemma2_square_bound`, `lemma2_contraction`), and the $`s = 0`$ boundary (`boundary_s_zero_W`, `boundary_s_zero_difference`), assembled in the unified scalar summary `matrix_udsp_optimal_modulus`.
+- **Proved in prose / verified computationally outside Lean 4:** Lean 4 does **not** define complex matrix algebras $`M_n(\mathbb{C})`$, operator norms, unitary invariance, block-matrix Schur complements, positive-semidefinite matrix inequalities ($`S \ge 0`$, $`W^* W \le I_m`$, $`(a - v)^*(a - v) \le r_0^2 I_n`$), the double sphere $`\mathrm{Sph}^2_{M_n(\mathbb{C})}(I_n)`$, or the UDSP modulus. Those matrix-analytic arguments are proved in full in [`PROOF.md`](PROOF.md) and checked via 7 exact SymPy identities, 34 exact $`\mathbb{Q}(i)`$ contraction cases ($`n = 1, \dots, 5`$) using Hermitian congruence elimination, and 10 Red-Beam controls in [`verify/verify_peralta_10_1.py`](verify/verify_peralta_10_1.py).
+
 ## Reproduce
 
 ```bash
